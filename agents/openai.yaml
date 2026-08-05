@@ -1,0 +1,4 @@
+interface:
+  display_name: "SeedSpec Engineer"
+  short_description: "Build SeedSpecs through risk-based engineering gates"
+  default_prompt: "Use $seedspec-engineer to implement this SeedSpec with risk-based engineering gates and fresh verification."

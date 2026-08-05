@@ -1,0 +1,13 @@
+skill:
+  entrypoint: SKILL.md
+  include:
+    - LICENSE
+    - SKILL.md
+    - agents/
+    - references/
+  defaults:
+    applies_to:
+      purposes:
+        - implement
+      audiences:
+        - implementing-agent
