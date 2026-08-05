@@ -2,7 +2,7 @@
   "name": "seedspec-engineer",
   "version": "0.1.0",
   "private": true,
-  "description": "A reusable engineering control-loop Skill for implementing and adapting SeedSpec realizations.",
+  "description": "A reusable risk-based engineering Skill for implementing SeedSpec packages.",
   "type": "module",
   "scripts": {
     "check": "node tests/validate-skill.mjs"

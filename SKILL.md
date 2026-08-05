@@ -1,9 +1,9 @@
 ---
-name: engineer-seedspec-realizations
-description: Implement or adapt software from a SeedSpec package through explicit, risk-proportionate engineering gates. Use when an agent must turn packaged intent, end-user additions, and a selected implementation profile into working code while preserving obligation coverage, authority boundaries, state and failure safety, usable operational surfaces, distinguishing verification, and honest completion evidence.
+name: seedspec-engineer
+description: Build or adapt software from a SeedSpec package with risk-based engineering gates and fresh verification.
 ---
 
-# Engineer SeedSpec Realizations
+# SeedSpec Engineer
 
 Treat the resolved SeedSpec inputs as product authority and this skill as an
 engineering control loop. The skill may reject or qualify its own completion

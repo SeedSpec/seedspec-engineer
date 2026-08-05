@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const skillRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const skill = await readFile(join(skillRoot, "SKILL.md"), "utf8");
+const readme = await readFile(join(skillRoot, "README.md"), "utf8");
 const referencesRoot = join(skillRoot, "references");
 const referenceNames = (await readdir(referencesRoot)).sort();
 
@@ -26,6 +27,10 @@ const allText = [
 assert.doesNotMatch(allText, /\bTODO\b|\[TODO/i);
 assert.doesNotMatch(allText, /tool lending|neighborhood|hidden expectation/i);
 assert.doesNotMatch(allText, /\b\d+\s*(?:points?|\/\s*10)\b/i);
+assert.match(skill, /^---\nname: seedspec-engineer\n/m);
+assert.match(skill, /^# SeedSpec Engineer$/m);
+assert.match(readme, /^# SeedSpec Engineer$/m);
+assert.match(readme, /\$seedspec-engineer/);
 
 for (const referenceName of referenceNames) {
   assert.match(skill, new RegExp(`references/${referenceName.replace(".", "\\.")}`));
@@ -48,4 +53,4 @@ for (const heading of [
 assert.match(allText, /A gate record proves only that the process was recorded/);
 assert.match(allText, /independent evaluator/i);
 
-process.stdout.write("engineer-seedspec-realizations structure is valid\n");
+process.stdout.write("seedspec-engineer structure is valid\n");
