@@ -9,13 +9,17 @@ materially wrong alternatives.
 
 ### Inspect
 
-- which obligation each test or observation is meant to distinguish;
+- which success criterion or material obligation each test or observation is
+  meant to distinguish;
+- `seedspec check <package>` coverage, and `--evaluate` / `--workspace` or
+  `--evidence` when an evaluator is available;
+- whether declared `EVAL.md` modules apply to the criteria under review;
 - whether evidence exercises behavior or merely finds code and text;
 - allowed, denied, boundary, repeated, collision, and failure paths that are
   material to the design;
 - whether mocks remove the exact boundary being claimed;
 - whether commands were executed against the delivered artifact;
-- whether self-authored reports overstate the underlying observation.
+- whether self-authored reports overstate the underlying observation;
 - whether a verification adapter distinguishes capability absence and setup
   failure from assertion failure, unexpected exception, or wrong behavior.
 
@@ -24,12 +28,17 @@ transition is reordered, a retry is repeated, or a dependency fails. Use the
 cheapest evidence that can genuinely distinguish the obligation, not the
 cheapest evidence that can be made to pass.
 
+After material changes, run `seedspec check`. Coverage without trusted
+evidence is an authoring preview. Implementing-agent evidence cannot certify
+verification.
+
 ### Pass condition
 
 Every material obligation is connected to executed evidence capable of
 exposing its plausible failure. Critical controls are exercised at their
-authoritative boundary. Claims state what the observation establishes and what
-remains inferred or unobserved.
+authoritative boundary. When success criteria are declared, `seedspec check`
+has been run against the delivered workspace. Claims state what the
+observation establishes and what remains inferred or unobserved.
 
 ### Stop or qualify when
 
@@ -37,6 +46,7 @@ remains inferred or unobserved.
 - source inspection is presented as runtime proof;
 - a mocked dependency bypasses the trust or failure boundary under review;
 - a generated report is the only evidence for its own claim;
+- implementing-agent evidence is presented as a trusted check pass;
 - an assertion failure or unexpected exception is caught and relabeled as an
   environment limitation, qualification, or skipped check;
 - important verification did not run or its result cannot be attributed to the
@@ -105,8 +115,9 @@ delivered behavior and evidence.
 
 - fresh setup and execution from the documented starting state;
 - complete relevant verification after the last material change;
-- package obligations, selected profile, and end-user additions against the
-  delivered behavior;
+- package obligations, selected profile, and `.seedspec/project.yaml`
+  selections against the delivered behavior;
+- a fresh `seedspec check` after the last material change;
 - placeholders, dead controls, debug access, seeded credentials, and misleading
   comments or reports;
 - configuration, operating limits, unresolved risks, and recovery instructions;
@@ -117,7 +128,9 @@ delivered behavior and evidence.
 The delivered realization starts and performs its primary job in the intended
 environment; fresh verification supports every material completion claim; all
 other applicable gates passed; and limitations are precise enough for the next
-person or agent to act on.
+person or agent to act on. When the package declares success criteria,
+`seedspec check` reports `pass` with trusted evidence. This skill's `ready`
+word is not a substitute for that check.
 
 ### Stop or qualify when
 
@@ -125,11 +138,12 @@ person or agent to act on.
 - setup depends on undocumented state or credentials;
 - a placeholder or non-production boundary is presented as complete;
 - an applicable gate is open, qualified, or blocked;
+- success criteria are declared and `seedspec check` lacks a trusted pass;
 - the final report omits a known limitation or implies evidence that was never
   produced.
 
 ### Record
 
-Record the fresh verification result, final gate states, delivered artifacts,
-known limitations, and the exact completion status: `ready`, `qualified`, or
-`blocked`.
+Record the fresh `seedspec check` result, final gate states, delivered
+artifacts, known limitations, and the exact completion status: `ready`,
+`qualified`, or `blocked`.

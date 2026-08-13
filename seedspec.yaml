@@ -7,7 +7,5 @@ skill:
     - references/
   defaults:
     applies_to:
-      purposes:
-        - implement
-      audiences:
-        - implementing-agent
+      stages:
+        - implementation

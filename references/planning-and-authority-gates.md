@@ -9,13 +9,20 @@ intentionally open implementation space into accidental product policy.
 
 ### Inspect
 
-- target state, actors, resources, material behaviors, and success conditions;
-- invariants, constraints, non-goals, and forbidden states;
-- evidence the author or end user considers distinguishing;
-- selected implementation-profile assumptions and prerequisites;
+- `SPEC.md` prose and frontmatter;
+- declared `success.criteria` and their `[success:<id>]` anchors;
+- capability outcomes linked to those criteria;
+- selected configuration values and the effects `SPEC.md` describes for them;
+- ordered `tasks` and the criteria or capabilities they reference;
+- selected `PROFILE.md` assumptions and prerequisites;
+- enabled optional bundled packages;
 - contradictions, missing policy, and illustrative content that must not become
   a subject-specific fact;
 - existing-system behavior and conventions when adapting an application.
+
+Treat declared success criteria as the obligation list. When the package
+declares none, the `SPEC.md` body is the work list. Do not invent obligations
+the package never introduced.
 
 Build an obligation map:
 
