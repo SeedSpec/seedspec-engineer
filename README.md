@@ -1,7 +1,7 @@
 # SeedSpec Engineer
 
 SeedSpec Engineer is a reusable agent Skill for implementing or adapting
-software from a SeedSpec Protocol 0.4 package. It supplies a seven-gate
+software from a SeedSpec Protocol 0.6 package. It supplies a seven-gate
 engineering control loop with risk-based depth and `seedspec check`.
 
 The package remains the product authority. This Skill does not add product
@@ -25,7 +25,7 @@ The Skill guides an implementing agent to:
 - `SKILL.md` contains the core instructions and reference routing.
 - `references/` contains the detailed gate contracts.
 - `agents/openai.yaml` contains agent interface metadata.
-- `seedspec.yaml` lists the files to copy and the default 0.4 applicability.
+- `seedspec.yaml` lists the files to copy and the default 0.6 applicability.
 - `tests/` validates the package structure and identity.
 
 ## Use the Skill
@@ -42,8 +42,10 @@ requires them.
 
 ## Add the Skill to a SeedSpec package
 
-Protocol 0.4 has no skill-import command. Copy the files listed in
-`seedspec.yaml` into the consuming package and declare a context module.
+Copy the files listed in `seedspec.yaml` into the consuming package and
+declare a context module (use `format: { id: dev.seedspec.skill, version: "1" }`
+for Protocol 0.6 packages, then run `seedspec install` to bridge modules into
+skill-capable harnesses).
 
 ```text
 context-modules/seedspec-engineer/
@@ -62,6 +64,9 @@ context_modules:
     type: skill
     description: Implement this package with risk-based engineering gates and seedspec check.
     path: context-modules/seedspec-engineer/SKILL.md
+    format:
+      id: dev.seedspec.skill
+      version: "1"
     applies_to:
       stages: [implementation]
 ```
