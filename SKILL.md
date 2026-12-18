@@ -1,28 +1,34 @@
 ---
 name: seedspec-engineer
-description: Implement or adapt software from a SeedSpec Protocol 0.4 package. Read SPEC.md, apply selected project state, run seedspec check, and use risk-based engineering gates. Use when implementing a SeedSpec, realizing success criteria, or adapting an existing system to a package.
+description: Implement or adapt software from a SeedSpec Protocol 0.6 package. Read SPEC.md, apply selected project state and context modules, run seedspec check, and use risk-based engineering gates. Use when implementing a SeedSpec, realizing success criteria, or adapting an existing system to a package.
 ---
 
 # SeedSpec Engineer
 
-Treat the Protocol 0.4 package as product authority and this skill as an
+Treat the Protocol 0.6 package as product authority and this skill as an
 engineering control loop. The skill may reject or qualify its own completion
 claim; it must not rewrite packaged intent, expand the intended capability
 surface, silently choose unresolved product policy, or certify verification.
 
-## Load the 0.4 package
+## Load the 0.6 package
 
 1. Locate root `SPEC.md`. Read its Markdown body and YAML frontmatter. Optional
    root `seedspec.yaml` is a base manifest; frontmatter has final authority.
 2. Read declared `success.criteria`, `[success:<id>]` anchors, `capabilities`,
-   `configuration`, `tasks`, `context_modules`, and `bundled_packages`.
-3. Read workspace project state at `.seedspec/project.yaml` when it exists:
+   `configuration`, `tasks`, `context_modules` (including `intent`, `skill`,
+   `behavior`, `evaluation`, `policy`, `reference`, `implementation-profile`,
+   and `design` modules), and `bundled_packages`.
+3. Follow Protocol 0.6 precedence: the owner's current request outranks root
+   `SPEC.md`, which outranks root context modules, which outrank bundled
+   packages. Only an `overrides` entry in a root `intent` module overrides a
+   bundled module (including `must`).
+4. Read workspace project state at `.seedspec/project.yaml` when it exists:
    selected configuration values, the chosen implementation-profile module id,
    and enabled optional bundled packages. Do not write those selections into
    the package.
-4. Read the selected `PROFILE.md` when a profile is selected. Unselected
+5. Read the selected `PROFILE.md` when a profile is selected. Unselected
    profiles are decision context, not execution instructions.
-5. Run `seedspec inspect <package>` or `seedspec flatten <package>` when the
+6. Run `seedspec inspect <package>` or `seedspec flatten <package>` when the
    resolved declarations are unclear. Do not fetch format URLs or execute
    package content during inspection.
 

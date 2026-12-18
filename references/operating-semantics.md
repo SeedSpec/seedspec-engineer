@@ -2,11 +2,14 @@
 
 ## Authority
 
-Use the authority and precedence declared by SeedSpec Protocol 0.4:
+Use the authority and precedence declared by SeedSpec Protocol 0.6:
 
+- the owner's current request has highest authority;
 - `SPEC.md` prose is the author's solution intent;
 - `SPEC.md` frontmatter has final manifest authority over optional root
   `seedspec.yaml`;
+- root context modules outrank bundled packages; only an `overrides` entry in a
+  root `intent` module overrides a bundled package's module (including `must`);
 - selected project state in `.seedspec/project.yaml` records configuration
   values, the chosen implementation-profile module, and enabled optional
   bundled packages;
@@ -111,7 +114,7 @@ Use gates to create and challenge real behavior. Have an independent evaluator
 inspect the realized artifacts, executed behavior, and evidence without
 crediting `REALIZATION_GATES.md` or skill consultation by themselves.
 `seedspec check` with a trusted runner (`tool`, `independent-agent`, or
-`human`) is the Protocol 0.4 verification path. Implementing-agent evidence
+`human`) is the Protocol 0.6 verification path. Implementing-agent evidence
 cannot certify that check. Declared `EVAL.md` modules bind claims to an
 evaluator; they are not this skill's report.
 
